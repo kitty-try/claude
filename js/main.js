@@ -24,8 +24,15 @@
   $$("#menu a").forEach((a) => a.addEventListener("click", () => $("#menu").classList.remove("open")));
 
   /* ---------------- Top profile links ---------------- */
+  const ICONS = {
+    scholar: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2 1 9l11 7 9-5.7V17h2V9L12 2z"/><path d="M5 13.2V17c0 1.7 3.1 3.5 7 3.5s7-1.8 7-3.5v-3.8l-7 4.5-7-4.5z"/></svg>',
+    orcid: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 0a12 12 0 1 0 0 24 12 12 0 0 0 0-24zM7.4 5.5a.95.95 0 1 1 0 1.9.95.95 0 0 1 0-1.9zM6.6 9h1.6v8.3H6.6V9zm3.5 0h4.1c3.2 0 4.5 2.3 4.5 4.15 0 2-1.6 4.15-4.5 4.15h-4.1V9zm1.6 1.45v5.4h2.4c2 0 2.9-1.3 2.9-2.7 0-1.3-.8-2.7-2.9-2.7h-2.4z"/></svg>',
+    wos: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1.5 2.5 6.75v10.5L12 22.5l9.5-5.25V6.75L12 1.5zm0 2.3 7.4 4.1L12 12 4.6 7.9 12 3.8zM4.5 9.6l6.5 3.6v7.2l-6.5-3.6V9.6zm15 0v7.2L13 20.4v-7.2l6.5-3.6z"/></svg>',
+    rg: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 2h20v20H2V2zm9.1 14.7c-.4-.5-.9-1.2-1.4-1.7l-.7-.8c1-.3 1.8-.9 1.8-2.2 0-1.5-1.2-2.3-2.8-2.3H5.5v7h1.4v-2.6h.9c.3.3.8 1 1.2 1.5.5.7.9 1.1 1.5 1.1h.8l-.2-.1v-.1zm-3.3-3.3H6.9v-2.1h1.3c.8 0 1.4.3 1.4 1.1 0 .8-.6 1-1.8 1zm8.6-3.3c-1.3 0-2.2.9-2.2 2.2v.4c0 1.4 1 2.2 2.3 2.2.7 0 1.3-.2 1.7-.5V13c-.4.3-.9.5-1.5.5s-1-.3-1-.9h2.8v-.4c0-1.1-.5-2-1.5-2.1h-.6z"/></svg>',
+    linkedin: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.4 2H3.6A1.6 1.6 0 0 0 2 3.6v16.8A1.6 1.6 0 0 0 3.6 22h16.8a1.6 1.6 0 0 0 1.6-1.6V3.6A1.6 1.6 0 0 0 20.4 2zM8 19H5V9.7h3V19zM6.5 8.4a1.7 1.7 0 1 1 0-3.5 1.7 1.7 0 0 1 0 3.5zM19 19h-3v-4.5c0-1.1 0-2.5-1.5-2.5S13 13.2 13 14.4V19h-3V9.7h2.9V11h.1c.4-.8 1.4-1.5 2.8-1.5 3 0 3.6 2 3.6 4.5V19z"/></svg>'
+  };
   $("#topstrip").insertAdjacentHTML("beforeend", D.links.map((l) =>
-    `<a class="plink" style="--c:${l.color}" href="${esc(l.url)}" target="_blank" rel="noopener"><b></b>${esc(l.label)}</a>`).join(""));
+    `<a class="plink" style="--c:${l.color}" href="${esc(l.url)}" target="_blank" rel="noopener">${ICONS[l.id] || "<b></b>"}${esc(l.label)}</a>`).join(""));
   $("#topstrip").insertAdjacentHTML("beforeend",
     `<a class="plink cvlink" id="topcv" href="${esc(D.cvFile)}" download><span class="dl">⬇</span> Download CV</a>`);
   $("#topcv").addEventListener("click", (e) => { const r = e.currentTarget.getBoundingClientRect(); sparkBurst(r.left + r.width / 2, r.top + r.height / 2, 22, 1.5); });
@@ -365,9 +372,10 @@
 
     // labelled nodes
     const labels = [
-      { t: "AI", lat: 30, lon: 0, c: "#22d3ee" }, { t: "ML", lat: -12, lon: 60, c: "#8b5cf6" },
-      { t: "Robotics", lat: 36, lon: 120, c: "#f472b6" }, { t: "Healthcare", lat: -28, lon: 180, c: "#34d399" },
-      { t: "Data Science", lat: 18, lon: 240, c: "#fbbf24" }, { t: "Knowledge Engineering", lat: -38, lon: 300, c: "#60a5fa" }
+      { t: "AI", lat: 30, lon: 0, c: "#22d3ee" }, { t: "ML", lat: -14, lon: 51, c: "#8b5cf6" },
+      { t: "Robotics", lat: 36, lon: 103, c: "#f472b6" }, { t: "Healthcare", lat: -26, lon: 154, c: "#34d399" },
+      { t: "Data Science", lat: 20, lon: 206, c: "#fbbf24" }, { t: "Knowledge Engineering", lat: -38, lon: 257, c: "#60a5fa" },
+      { t: "IoT", lat: 8, lon: 309, c: "#fb923c" }
     ].map((l) => ({ ...l, p: sph(rad(l.lat), rad(l.lon)), pulse: 0, box: null }));
 
     // satellites on tilted orbits

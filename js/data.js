@@ -15,9 +15,10 @@ window.PORTFOLIO = {
     "AI in Healthcare",
     "Robotics & Exoskeleton Systems",
     "Data Science & Knowledge Engineering",
+    "Internet of Things (IoT)",
     "PhD Student, Computer Science & Engineering"
   ],
-  focus: ["Artificial Intelligence", "Machine Learning", "Neural Networks", "AI in Healthcare", "Robotics", "Data Science", "Knowledge Engineering"],
+  focus: ["Artificial Intelligence", "Machine Learning", "Neural Networks", "AI in Healthcare", "Robotics", "Data Science", "Knowledge Engineering", "Internet of Things (IoT)"],
 
   /* ---------- Profile links (top of page) ---------- */
   links: [

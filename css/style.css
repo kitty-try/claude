@@ -405,3 +405,10 @@ footer { text-align: center; padding: 30px 16px 40px; color: var(--muted); font-
 .plink.cvlink:hover { background: var(--grad); transform: translateY(-3px) scale(1.07); box-shadow: 0 10px 30px rgba(34, 211, 238, 0.55); }
 .plink.cvlink .dl { display: inline-block; animation: dlbob 1.6s ease-in-out infinite; }
 @keyframes dlbob { 0%, 100% { transform: translateY(-1px); } 50% { transform: translateY(2px); } }
+
+/* Social icons in top strip */
+.plink svg { width: 17px; height: 17px; flex: none; fill: var(--c); filter: drop-shadow(0 0 6px color-mix(in srgb, var(--c) 70%, transparent)); transition: transform 0.3s; }
+.plink:hover svg { transform: scale(1.2) rotate(-6deg); }
+.plink.cvlink svg { fill: #fff; filter: none; }
+
+#about h2.title { font-size: clamp(1.8rem, 3.8vw, 2.8rem); max-width: 900px; margin-bottom: 30px; }
